@@ -13,7 +13,7 @@ Produce a **reviewable Markdown plan** from a feature description. The deliverab
 - **Schema changes are SQL text in the document only.** Never execute SQL, run migrations, change database state, or modify data. Provide DDL statements for review; do not provide or run data backfills/updates.
 - **Read-only analysis first.** Use file reading, search, and `git` history to inspect the repo. Do not run the app, tests, migrations, seeders, package installs, or network calls.
 - **Be concrete, not speculative.** Every code-impact point must cite real `file:line` locations found in the repo. Mark assumptions clearly; never invent tables, fields, or endpoints.
-- **Keep questions simple.** Confirmation questions must be short, plain-language, and easy to answer. Maximum 5 questions; each one sentence with options and a recommended default. No nested or multi-part questions.
+- **Ask only the important questions.** No fixed question count. Include only questions about core logic or decisions that materially affect functionality, data, permissions, billing, or delivery. Skip minor or self-evident details; if a sensible default exists, state it as an assumption instead of asking. Each question must be short, plain-language, one sentence with options and a recommended default. No nested or multi-part questions.
 - **Respect the user's language.** Write the document and chat reply in the user's language.
 
 ## Workflow
@@ -44,7 +44,7 @@ Produce a **reviewable Markdown plan** from a feature description. The deliverab
 4. **Reply briefly in chat.**
    - Give the document path.
    - Summarize the scope, main code impact, and schema change in 1–3 short bullets.
-   - List the confirmation questions (max 5, one line each with default), or say “无待确认问题”.
+   - List only the key confirmation questions that materially affect the feature (one line each with default), or say “无待确认问题”.
    - State clearly that no code, config, migration, SQL, or data was changed.
    - Do not paste the whole document into chat.
 
@@ -59,6 +59,6 @@ Produce a **reviewable Markdown plan** from a feature description. The deliverab
 
 - Do not start implementing even if the feature looks simple; the output is still a plan.
 - Do not ask the user to restate the hard constraints (doc-only, SQL-only schema, review first) — the skill already enforces them.
-- Do not ask more than 5 confirmation questions; prefer a sensible default and move on.
+- Do not pad questions to a fixed count or list trivial details; ask only decisions that materially change the feature, and prefer a stated default when the answer is low-risk.
 - If the repo is too large, focus on the directly affected flows and state what was not inspected.
 - If the user later explicitly asks to implement, treat that as a separate task outside this skill.
